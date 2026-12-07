@@ -1,6 +1,15 @@
 import { useEffect, useRef } from 'react';
-// Full-package import of Apache ECharts (deliberately NOT modular).
-import * as echarts from 'echarts';
+// Strategy C: modular Apache ECharts — register only the charts, components and renderer the app uses.
+import * as echarts from 'echarts/core';
+import { LineChart, BarChart, PieChart } from 'echarts/charts';
+import { GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkLineComponent } from 'echarts/components';
+import { CanvasRenderer } from 'echarts/renderers';
+
+echarts.use([
+  LineChart, BarChart, PieChart,
+  GridComponent, TooltipComponent, LegendComponent, DataZoomComponent, MarkLineComponent,
+  CanvasRenderer,
+]);
 
 export const PALETTE = ['#4f46e5', '#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#14b8a6', '#ec4899'];
 
