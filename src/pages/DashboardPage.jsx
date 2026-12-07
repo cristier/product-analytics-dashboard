@@ -1,13 +1,22 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import StatCard from '../components/common/StatCard.jsx';
 import ChartCard from '../components/analytics/ChartCard.jsx';
-import RevenueChart from '../components/analytics/RevenueChart.jsx';
-import CategoryChart from '../components/analytics/CategoryChart.jsx';
 import Spinner from '../components/common/Spinner.jsx';
 import { useSimulatedLoad } from '../components/common/useSimulatedLoad.js';
 import { useAnalyticsFilters } from '../hooks/useAnalyticsFilters.js';
 import { useProducts } from '../data/ProductsContext.jsx';
 import { aggregate, money, num, dailyData } from '../data/analytics.js';
+
+const RevenueChart = lazy(() => import('../components/analytics/RevenueChart.jsx'));
+const CategoryChart = lazy(() => import('../components/analytics/CategoryChart.jsx'));
+
+// Strategy B: charts (and ECharts) load on demand; the fallback reserves the chart height (320px) to avoid layout shift.
+const chartFallback = (
+  <div style={{ height: 320, display: 'grid', placeItems: 'center' }}>
+    <Spinner label="Loading chart…" />
+  </div>
+);
 
 const pct = (cur, prev) => (prev ? ((cur - prev) / prev) * 100 : 0);
 
@@ -52,8 +61,8 @@ export default function DashboardPage() {
             <StatCard label="Conversion rate" value={`${conv.toFixed(2)}%`} delta={pct(conv, prevConv)} hint="visitor → order" />
           </div>
           <div className="chart-grid">
-            <ChartCard title="Revenue" subtitle="Last 30 days" className="span-2"><RevenueChart days={days} /></ChartCard>
-            <ChartCard title="Revenue by category"><CategoryChart categories={categories} /></ChartCard>
+            <ChartCard title="Revenue" subtitle="Last 30 days" className="span-2"><Suspense fallback={chartFallback}><RevenueChart days={days} /></Suspense></ChartCard>
+            <ChartCard title="Revenue by category"><Suspense fallback={chartFallback}><CategoryChart categories={categories} /></Suspense></ChartCard>
             <section className="card chart-card">
               <header className="chart-head"><h3>Top products</h3><span className="muted">By revenue</span></header>
               <ol className="top-list">
