@@ -56,7 +56,7 @@ export default function AnalyticsPage() {
               <button className={metric === 'revenue' ? 'active' : ''} onClick={() => setMetric('revenue')}>Revenue</button>
               <button className={metric === 'units' ? 'active' : ''} onClick={() => setMetric('units')}>Units</button>
             </div>
-            <Suspense fallback={chartFallback}><SalesChartChart days={days} /></Suspense>
+            <Suspense fallback={chartFallback}><SalesChart days={days} /></Suspense>
           </ChartCard>
           <ChartCard title="Category distribution" subtitle="Share of revenue">
             <Suspense fallback={chartFallback}><CategoryChart days={days} /></Suspense>
